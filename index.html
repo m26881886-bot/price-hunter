@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="15">
+<title>PRICE HUNTER</title>
+<style>
+body { background: #f4f6f9; color: #1a1a1a; font-family: Arial, sans-serif; margin: 0; padding: 15px; }
+.container { max-width: 700px; margin: 0 auto; }
+.header { background: #fff; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 15px; }
+h1 { color: #005bff; font-size: 19px; margin: 0; }
+.status { color: #10b981; font-size: 12px; font-weight: bold; }
+.ad { background: linear-gradient(90deg, #ff6b00, #ff9e00); color: #fff; padding: 14px; text-align: center; border-radius: 12px; margin-bottom: 15px; font-size: 13px; }
+.card { background: #fff; padding: 12px; margin-bottom: 12px; border-radius: 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.card img { width: 85px; height: 50px; object-fit: cover; border-radius: 8px; }
+.info { flex: 1; }
+.title { font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+.old { text-decoration: line-through; color: #9ca3af; font-size: 12px; }
+.new { color: #10b981; font-weight: bold; font-size: 16px; margin-left: 6px; }
+.badge { background: #ef4444; color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: bold; margin-left: 6px; }
+.btn { background: #005bff; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>🛍 PRICE HUNTER</h1><div class="status">● Обновлено: {{ last_scan }}</div></div>
+  <div class="ad"><b>РЕКЛАМНЫЙ БЛОК (РСЯ / ПАРТНЕРКА)</b><br>Здесь будет реклама Яндекса и доход за переходы</div>
+  {% for d in deals %}
+  <div class="card">
+    <img src="{{ d.thumb }}">
+    <div class="info">
+      <div class="title">{{ d.title }}</div>
+      <div><span class="old">${{ d.old_price }}</span><span class="new">${{ d.new_price }}</span><span class="badge">-{{ d.discount }}%</span></div>
+    </div>
+    <a href="{{ d.link }}" target="_blank" class="btn">Купить</a>
+  </div>
+  {% else %}
+  <p style="text-align:center;color:#6b7280;">Ищем лучшие скидки... Подожди 5 секунд.</p>
+  {% endfor %}
+</div>
+</body>
+</html>
